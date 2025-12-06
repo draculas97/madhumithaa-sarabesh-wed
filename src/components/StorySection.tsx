@@ -40,13 +40,7 @@ export const StorySection = () => {
             <p className="font-body text-muted-foreground leading-relaxed text-base lg:text-lg">
               {t(
                 'It all began with a simple introduction arranged by our families. What started as formal conversations quickly blossomed into shared laughter, deep respect, and an undeniable connection. We soon realized our paths were meant to intertwine forever.',
-                'எங்கள் குடும்பத்தினர் ஏற்பாடு செய்த ஒரு எளிய அறிமுகத்துடன் எல்லாம் தொடங்கியது. சம்பிரதாய உரையாடல்களாகத் தொடங்கியது, விரைவில் பகிரப்பட்ட சிரிப்பு, ஆழ்ந்த மரியாதை மற்றும் மறுக்க முடியாத பிணைப்பாக மலர்ந்தது. நாங்கள் என்றென்றும் பிரிக்க முடியாதவர்கள் என்பதை விரைவில் உணர்ந்தோம்.'
-              )}
-            </p>
-            <p className="font-tamil text-gold text-lg italic">
-              {t(
-                'With blessings and joy, we begin a beautiful journey together.',
-                'ஆசீர்வாதங்களுடனும் ஆனந்தத்துடனும் எங்களின் இனிய பயணம் தொடங்குகிறது.'
+                'எங்கள் குடும்பங்களின் ஏற்பாட்டின் மூலம் ஒரு எளிமையான அறிமுகத்துடன் இது தொடங்கியது. சம்பிரதாயமான உரையாடல்களாகத் தொடங்கிய இவற்றுக்கு இடையில் விரைவிலேயே சிரிப்பும், மரியாதையும், நிரந்தரமாக இணைந்து வாழ ஒரு புரிதலும் உண்டாயிற்று.'
               )}
             </p>
           </motion.div>

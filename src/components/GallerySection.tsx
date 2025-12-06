@@ -9,10 +9,10 @@ import gallery3 from '@/assets/gallery-3.jpg';
 import gallery4 from '@/assets/gallery-4.jpg';
 
 const galleryImages = [
-  { src: gallery1, captionEn: 'Ring Ceremony', captionTa: 'மோதிர விழா' },
-  { src: gallery2, captionEn: 'The Bride', captionTa: 'மணப்பெண்' },
-  { src: gallery3, captionEn: 'The Groom', captionTa: 'மணமகன்' },
-  { src: gallery4, captionEn: 'Traditional Decor', captionTa: 'பாரம்பரிய அலங்காரம்' },
+  { src: gallery1, captionEn: 'Cherished Moment 1', captionTa: 'அன்பான தருணம் 1' },
+  { src: gallery2, captionEn: 'Cherished Moment 2', captionTa: 'அன்பான தருணம் 2' },
+  { src: gallery3, captionEn: 'Cherished Moment 3', captionTa: 'அன்பான தருணம் 3' },
+  { src: gallery4, captionEn: 'Cherished Moment 4', captionTa: 'அன்பான தருணம் 4' },
 ];
 
 export const GallerySection = () => {
@@ -36,9 +36,6 @@ export const GallerySection = () => {
           <h2 className="font-display text-3xl lg:text-5xl text-foreground mt-3">
             {t('Gallery', 'புகைப்படங்கள்')}
           </h2>
-          <h3 className="font-tamil text-xl lg:text-2xl text-gold mt-2">
-            புகப்புமகள்கள்
-          </h3>
           <div className="section-divider max-w-[200px] mx-auto mt-6" />
         </motion.div>
 
@@ -82,8 +79,8 @@ export const GallerySection = () => {
           className="text-center mt-10 font-body text-sm text-muted-foreground italic"
         >
           {t(
-            'Tap any photo to view in full!',
-            'முழுமையாகப் பார்க்க எந்தப் புகைப்படத்தையும் தட்டவும்!'
+            'More photos will be added after the ceremony.',
+            'சடங்குகளுக்குப் பிறகு மேலும் பல புகைப்படங்கள் சேர்க்கப்படும்.'
           )}
         </motion.p>
       </div>
