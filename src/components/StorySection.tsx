@@ -18,11 +18,8 @@ export const StorySection = () => {
           transition={{ duration: 0.8 }}
           className="text-center mb-12 lg:mb-16"
         >
-          <span className="text-gold font-body text-sm tracking-[0.3em] uppercase">
-            {t('Our Story', 'எங்கள் கதை')}
-          </span>
-          <h2 className="font-display text-3xl lg:text-5xl text-foreground mt-3">
-            {t('Our Story', 'எங்கள் கதை')}
+          <h2 className="font-display text-3xl lg:text-5xl text-foreground">
+            {t('A Shared Path', 'சுபச் சங்கம்')}
           </h2>
           <div className="section-divider max-w-[200px] mx-auto mt-6" />
         </motion.div>
@@ -56,8 +53,9 @@ export const StorySection = () => {
                 src={gallery1}
                 alt="Sarabesh & Madhumithaa"
                 className="w-full h-[400px] lg:h-[500px] object-cover"
+                style={{ filter: 'contrast(1.2) brightness(0.9)' }}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-charcoal/30 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-charcoal/40 to-transparent" />
             </div>
             {/* Decorative elements */}
             <div className="absolute -top-4 -right-4 w-24 h-24 border-2 border-gold/30 rounded-2xl -z-10" />

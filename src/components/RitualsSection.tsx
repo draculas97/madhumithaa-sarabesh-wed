@@ -7,8 +7,8 @@ import { Sparkles, Heart, Users } from 'lucide-react';
 const rituals = [
   {
     number: '01',
-    nameEn: 'Welcome & Aarthi',
-    nameTa: 'வரவேற்பு மற்றும் ஆரத்தி',
+    nameEn: 'Pravēśa Vaibhavam & Aarthi',
+    nameTa: 'ப்ரவேச வைபவம் மற்றும் ஆரத்தி',
     descEn: 'Families welcome the guests with warmth and traditional blessings.',
     descTa: 'பாரம்பரிய ஆரத்தி மற்றும் இசை வரவேற்பு.',
     icon: Sparkles,
@@ -17,16 +17,16 @@ const rituals = [
     number: '02',
     nameEn: 'Nichayathartham',
     nameTa: 'நிச்சயதார்த்தம்',
-    descEn: 'The formal engagement announcement between both families.',
+    descEn: 'The formal betrothal announcement between both families.',
     descTa: 'இரு குடும்பங்களின் முன்னிலையில் திருமண உறுதிமொழி மேற்கொள்ளுதல்.',
     icon: Users,
   },
   {
     number: '03',
-    nameEn: 'Ring Exchange',
-    nameTa: 'மோதிரம் பரிமாற்றம்',
-    descEn: 'The couple exchange rings as a promise of love and togetherness.',
-    descTa: 'பரஸ்பர அன்பின் அடையாளமாக மோதிரங்களை மாற்றிக்கொள்வது.',
+    nameEn: 'Thali Chain & Ring Exchange',
+    nameTa: 'தாலி சங்கிலி & மோதிரம் பரிமாற்றம்',
+    descEn: 'She ties the sacred chain, he places the ring — symbols of eternal commitment.',
+    descTa: 'அவள் புனித சங்கிலி அணிவிக்கிறாள், அவன் மோதிரம் அணிவிக்கிறான் — நித்திய அர்ப்பணிப்பின் அடையாளங்கள்.',
     icon: Heart,
   },
 ];
@@ -45,11 +45,8 @@ export const RitualsSection = () => {
           transition={{ duration: 0.8 }}
           className="text-center mb-12 lg:mb-16"
         >
-          <span className="text-gold font-body text-sm tracking-[0.3em] uppercase">
+          <h2 className="font-display text-3xl lg:text-5xl text-foreground">
             {t('The Sacred Rituals', 'புனித சடங்குகள்')}
-          </span>
-          <h2 className="font-display text-3xl lg:text-5xl text-foreground mt-3">
-            {t('Rituals', 'சடங்குகள்')}
           </h2>
           <div className="section-divider max-w-[200px] mx-auto mt-6" />
         </motion.div>
@@ -77,12 +74,9 @@ export const RitualsSection = () => {
                 </div>
 
                 {/* Content */}
-                <h3 className="font-display text-xl lg:text-2xl text-foreground mb-1">
+                <h3 className="font-display text-lg lg:text-xl text-foreground mb-3">
                   {t(ritual.nameEn, ritual.nameTa)}
                 </h3>
-                <p className="font-tamil text-gold text-sm mb-4">
-                  ({t(ritual.nameTa, ritual.nameEn)})
-                </p>
                 <p className="font-body text-muted-foreground text-sm leading-relaxed">
                   {t(ritual.descEn, ritual.descTa)}
                 </p>

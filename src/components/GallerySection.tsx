@@ -30,11 +30,8 @@ export const GallerySection = () => {
           transition={{ duration: 0.8 }}
           className="text-center mb-12 lg:mb-16"
         >
-          <span className="text-gold font-body text-sm tracking-[0.3em] uppercase">
+          <h2 className="font-display text-3xl lg:text-5xl text-foreground">
             {t('Photo Gallery', 'புகைப்படத் தொகுப்பு')}
-          </span>
-          <h2 className="font-display text-3xl lg:text-5xl text-foreground mt-3">
-            {t('Gallery', 'புகைப்படங்கள்')}
           </h2>
           <div className="section-divider max-w-[200px] mx-auto mt-6" />
         </motion.div>

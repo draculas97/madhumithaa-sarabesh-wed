@@ -6,7 +6,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
-import { Check, Send } from 'lucide-react';
+import { Check, Send, Heart, Users, MessageSquare } from 'lucide-react';
 
 export const RSVPSection = () => {
   const { t } = useLanguage();
@@ -60,58 +60,55 @@ export const RSVPSection = () => {
           transition={{ duration: 0.8 }}
           className="text-center mb-12"
         >
-          <span className="text-gold font-body text-sm tracking-[0.3em] uppercase">
-            {t('Confirm Your Presence', 'வருகையை உறுதி செய்க')}
-          </span>
-          <h2 className="font-display text-3xl lg:text-5xl text-foreground mt-3">
-            {t('RSVP', 'வருகையை உறுதி செய்க')}
+          <h2 className="font-display text-3xl lg:text-5xl text-foreground">
+            {t('We would love to have your presence', 'உங்கள் வருகையை எதிர்பார்க்கிறோம்')}
           </h2>
           <div className="section-divider max-w-[200px] mx-auto mt-6" />
-          <p className="font-body text-muted-foreground mt-4">
-            {t(
-              'We kindly request your confirmation by Feb 15, 2026.',
-              'தயவுசெய்து பிப்ரவரி 15, 2026-க்குள் உங்கள் வருகையை உறுதி செய்யுங்கள்.'
-            )}
-          </p>
         </motion.div>
 
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="max-w-xl mx-auto"
+          className="max-w-lg mx-auto"
         >
-          <div className="bg-card rounded-2xl p-6 lg:p-8 shadow-card border border-border">
+          <div className="bg-card rounded-3xl p-8 lg:p-10 shadow-card border border-gold/20">
             {!isSubmitted ? (
-              <form onSubmit={handleSubmit} className="space-y-5">
-                <div>
-                  <label className="block font-body text-sm text-muted-foreground mb-2">
-                    {t('Full Name', 'உங்கள் பெயர்')} *
+              <form onSubmit={handleSubmit} className="space-y-6">
+                {/* Name Field */}
+                <div className="space-y-2">
+                  <label className="flex items-center gap-2 font-body text-sm text-foreground font-medium">
+                    <Heart className="w-4 h-4 text-gold" />
+                    {t('Your Name', 'உங்கள் பெயர்')} *
                   </label>
                   <Input
                     type="text"
-                    placeholder={t('Your Name', 'உங்கள் பெயர்')}
+                    placeholder={t('Enter your full name', 'முழு பெயரை உள்ளிடவும்')}
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="bg-background border-border focus:border-gold focus:ring-gold"
+                    className="bg-background/50 border-gold/20 focus:border-gold focus:ring-gold/30 rounded-xl h-12"
                   />
                 </div>
 
-                <div>
-                  <label className="block font-body text-sm text-muted-foreground mb-2">
+                {/* Phone Field */}
+                <div className="space-y-2">
+                  <label className="flex items-center gap-2 font-body text-sm text-foreground font-medium">
+                    <MessageSquare className="w-4 h-4 text-gold" />
                     {t('Phone Number', 'தொலைபேசி எண்')}
                   </label>
                   <Input
                     type="tel"
-                    placeholder={t('Your Phone Number', 'உங்கள் தொலைபேசி எண்')}
+                    placeholder={t('Your phone number', 'உங்கள் தொலைபேசி எண்')}
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="bg-background border-border focus:border-gold focus:ring-gold"
+                    className="bg-background/50 border-gold/20 focus:border-gold focus:ring-gold/30 rounded-xl h-12"
                   />
                 </div>
 
-                <div>
-                  <label className="block font-body text-sm text-muted-foreground mb-2">
+                {/* Guests Field */}
+                <div className="space-y-2">
+                  <label className="flex items-center gap-2 font-body text-sm text-foreground font-medium">
+                    <Users className="w-4 h-4 text-gold" />
                     {t('Number of Guests', 'வருபவர்களின் எண்ணிக்கை')}
                   </label>
                   <Input
@@ -120,27 +117,28 @@ export const RSVPSection = () => {
                     max="10"
                     value={formData.guests}
                     onChange={(e) => setFormData({ ...formData, guests: e.target.value })}
-                    className="bg-background border-border focus:border-gold focus:ring-gold"
+                    className="bg-background/50 border-gold/20 focus:border-gold focus:ring-gold/30 rounded-xl h-12"
                   />
                 </div>
 
-                <div>
-                  <label className="block font-body text-sm text-muted-foreground mb-2">
-                    {t('Message (Optional)', 'அன்பான வாழ்த்துச் செய்தி (விரும்பினால்)')}
+                {/* Message Field */}
+                <div className="space-y-2">
+                  <label className="flex items-center gap-2 font-body text-sm text-foreground font-medium">
+                    {t('Message (Optional)', 'வாழ்த்துச் செய்தி (விரும்பினால்)')}
                   </label>
                   <Input
                     type="text"
-                    placeholder={t('Your message', 'உங்கள் வாழ்த்துச் செய்தி')}
+                    placeholder={t('Your warm wishes...', 'உங்கள் வாழ்த்துக்கள்...')}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="bg-background border-border focus:border-gold focus:ring-gold"
+                    className="bg-background/50 border-gold/20 focus:border-gold focus:ring-gold/30 rounded-xl h-12"
                   />
                 </div>
 
                 <Button
                   type="submit"
                   variant="rsvp"
-                  className="w-full"
+                  className="w-full h-14 text-base rounded-xl mt-4"
                   disabled={isSubmitting}
                 >
                   {isSubmitting ? (
@@ -154,7 +152,7 @@ export const RSVPSection = () => {
                     </span>
                   ) : (
                     <span className="flex items-center gap-2">
-                      <Send className="w-4 h-4" />
+                      <Send className="w-5 h-5" />
                       {t('Confirm Attendance', 'வருகையை உறுதி செய்')}
                     </span>
                   )}
@@ -166,10 +164,10 @@ export const RSVPSection = () => {
                 animate={{ opacity: 1, scale: 1 }}
                 className="text-center py-8"
               >
-                <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Check className="w-8 h-8 text-green-600" />
+                <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                  <Check className="w-10 h-10 text-green-600" />
                 </div>
-                <h3 className="font-display text-2xl text-foreground mb-2">
+                <h3 className="font-display text-2xl text-foreground mb-3">
                   {t('Response Submitted!', 'பதில் சமர்ப்பிக்கப்பட்டது!')}
                 </h3>
                 <p className="font-body text-muted-foreground">
@@ -183,17 +181,7 @@ export const RSVPSection = () => {
             initial={{ opacity: 0 }}
             animate={isInView ? { opacity: 1 } : {}}
             transition={{ duration: 0.8, delay: 0.6 }}
-            className="text-center mt-8 font-body text-sm text-muted-foreground"
-          >
-            {t('With Best Wishes:', 'வாழ்த்துக்களுடன்:')}{' '}
-            <span className="text-foreground font-medium">B Sriram & Subha Sriram</span>
-          </motion.p>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={isInView ? { opacity: 1 } : {}}
-            transition={{ duration: 0.8, delay: 0.8 }}
-            className="text-center mt-4 font-tamil text-gold italic"
+            className="text-center mt-10 font-tamil text-gold italic text-lg"
           >
             {t(
               'We eagerly await your gracious presence.',
