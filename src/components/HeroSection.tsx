@@ -16,14 +16,15 @@ export const HeroSection = () => {
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background Image */}
+      {/* Background Image with Silhouette Effect */}
       <div className="absolute inset-0">
         <img
           src={heroImage}
           alt="Sarabesh & Madhumithaa"
           className="w-full h-full object-cover"
+          style={{ filter: 'contrast(1.1)' }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-charcoal/60 via-charcoal/40 to-charcoal/70" />
+        <div className="absolute inset-0 bg-gradient-to-b from-charcoal/70 via-charcoal/50 to-charcoal/80" />
       </div>
 
       {/* Content */}
@@ -34,8 +35,8 @@ export const HeroSection = () => {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="mb-4"
         >
-          <span className="text-gold-light font-tamil text-lg lg:text-xl tracking-widest">
-            {t('சுப முகூர்த்தம்', 'சுப முகூர்த்தம்')}
+          <span className="text-gold-light font-body text-base lg:text-lg tracking-widest uppercase">
+            {t('Betrothal of', 'நிச்சயதார்த்தம்')}
           </span>
         </motion.div>
 
@@ -43,34 +44,26 @@ export const HeroSection = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
-          className="font-display text-4xl sm:text-5xl lg:text-7xl xl:text-8xl text-cream mb-2 tracking-wide"
+          className="font-display text-4xl sm:text-5xl lg:text-7xl xl:text-8xl text-cream mb-4 tracking-wide"
         >
           {t('SARABESH & MADHUMITHAA', 'சரபேஷ் & மதுமிதா')}
         </motion.h1>
 
-        <motion.p
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          className="font-tamil text-cream/80 text-base lg:text-lg mb-2"
-        >
-          {t('நிச்சயதார்த்த விழா', 'Engagement Ceremony')}
-        </motion.p>
-
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
-          className="text-cream/70 font-body text-sm lg:text-base mb-8 space-y-1"
+          transition={{ duration: 0.8, delay: 0.6 }}
+          className="text-cream/80 font-body text-sm lg:text-base mb-8 space-y-1"
         >
+          <p>{t('6 PM to 8 PM', 'மாலை 6 மணி முதல் 8 மணி வரை')}</p>
           <p>{t('Sunday, Feb 22, 2026', 'ஞாயிற்றுக்கிழமை, பிப்ரவரி 22, 2026')}</p>
-          <p>{t('GRT Convention Centre, Chennai, India', 'GRT Convention Centre, சென்னை, இந்தியா')}</p>
+          <p>{t('GRT Convention, T Nagar, Chennai', 'GRT Convention, T Nagar, சென்னை')}</p>
         </motion.div>
 
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1 }}
+          transition={{ duration: 0.8, delay: 0.8 }}
         >
           <Button variant="hero" size="xl" onClick={scrollToRSVP}>
             {t('RSVP', 'வருகையை உறுதி செய்க')}
@@ -81,7 +74,7 @@ export const HeroSection = () => {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.2 }}
+          transition={{ duration: 0.8, delay: 1 }}
           className="mt-12 lg:mt-16"
         >
           <CountdownTimer targetDate="2026-02-22T18:00:00" />

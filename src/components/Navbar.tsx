@@ -1,14 +1,12 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Globe } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { Button } from '@/components/ui/button';
 
 const navItems = [
-  { id: 'story', en: 'Our Story', ta: 'எங்கள் கதை' },
+  { id: 'story', en: 'A Shared Path', ta: 'சுபச் சங்கம்' },
   { id: 'rituals', en: 'Rituals', ta: 'சடங்குகள்' },
   { id: 'gallery', en: 'Gallery', ta: 'புகைப்படங்கள்' },
-  { id: 'gifts', en: 'Gifts', ta: 'பரிசுகள்' },
   { id: 'venue', en: 'Venue', ta: 'இடம்' },
   { id: 'rsvp', en: 'RSVP', ta: 'வருகையை உறுதி செய்க' },
 ];
@@ -49,12 +47,12 @@ export const Navbar = () => {
           {/* Logo */}
           <motion.a
             href="#"
-            className={`font-tamil text-xl lg:text-2xl font-semibold transition-colors ${
+            className={`font-display text-xl lg:text-2xl font-semibold transition-colors ${
               isScrolled ? 'text-maroon' : 'text-cream'
             }`}
             whileHover={{ scale: 1.02 }}
           >
-            ச&ம
+            S&M
           </motion.a>
 
           {/* Desktop Navigation */}
@@ -74,19 +72,14 @@ export const Navbar = () => {
 
           {/* Language Toggle & Mobile Menu */}
           <div className="flex items-center gap-3">
-            <Button
-              variant="ghost"
-              size="sm"
+            <button
               onClick={() => setLanguage(language === 'en' ? 'ta' : 'en')}
-              className={`flex items-center gap-2 ${
-                isScrolled ? 'text-foreground hover:text-gold' : 'text-cream hover:text-gold-light'
+              className={`font-body text-sm tracking-wide transition-colors hover:text-gold ${
+                isScrolled ? 'text-foreground' : 'text-cream'
               }`}
             >
-              <Globe className="w-4 h-4" />
-              <span className="text-xs font-medium">
-                {language === 'en' ? 'தமிழ்/EN' : 'EN/தமிழ்'}
-              </span>
-            </Button>
+              {language === 'en' ? 'தமிழ்' : 'English'}
+            </button>
 
             {/* Mobile Menu Button */}
             <button

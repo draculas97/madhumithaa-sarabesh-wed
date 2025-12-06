@@ -19,14 +19,14 @@ export const Footer = () => {
           className="text-center"
         >
           <span className="text-gold font-body text-sm tracking-[0.3em] uppercase">
-            {t('With Best Compliments From', 'வாழ்த்துக்களுடன்')}
+            {t('With Best Wishes', 'வாழ்த்துக்களுடன்')}
           </span>
           
           <h2 className="font-display text-3xl lg:text-4xl text-cream mt-4">
             B Sriram & Subha Sriram
           </h2>
           
-          <p className="font-body text-cream/70 mt-4 max-w-md mx-auto">
+          <p className="font-tamil text-gold italic mt-6 text-lg">
             {t(
               'We eagerly await your gracious presence.',
               'உங்கள் வருகையை ஆவலுடன் எதிர்பார்க்கிறோம்.'
@@ -38,14 +38,8 @@ export const Footer = () => {
           </div>
 
           <div className="mt-10 pt-8 border-t border-cream/10">
-            <p className="font-body text-cream/40 text-sm">
-              {t(
-                'Created with love for Sarabesh & Madhumithaa',
-                'சரபேஷ் & மதுமிதாவுக்காக அன்புடன் உருவாக்கப்பட்டது'
-              )}
-            </p>
-            <p className="font-tamil text-cream/30 text-xs mt-2">
-              நிச்சயதார்த்தம் • 22 பிப்ரவரி 2026
+            <p className="font-tamil text-cream/30 text-sm">
+              {t('Betrothal', 'நிச்சயதார்த்தம்')} • 22 {t('February', 'பிப்ரவரி')} 2026
             </p>
           </div>
         </motion.div>

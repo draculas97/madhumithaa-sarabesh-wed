@@ -20,11 +20,8 @@ export const VenueSection = () => {
           transition={{ duration: 0.8 }}
           className="text-center mb-12 lg:mb-16"
         >
-          <span className="text-gold font-body text-sm tracking-[0.3em] uppercase">
+          <h2 className="font-display text-3xl lg:text-5xl text-foreground">
             {t('Venue Details', 'இட விவரம்')}
-          </span>
-          <h2 className="font-display text-3xl lg:text-5xl text-foreground mt-3">
-            {t('Venue', 'இட விவரம்')}
           </h2>
           <div className="section-divider max-w-[200px] mx-auto mt-6" />
         </motion.div>
@@ -76,7 +73,7 @@ export const VenueSection = () => {
                     <MapPin className="w-5 h-5 text-gold" />
                   </div>
                   <div>
-                    <p className="font-body text-foreground">{t('T Nagar, Chennai, Tamil Nadu, India', 'T Nagar, சென்னை, தமிழ் நாடு, இந்தியா')}</p>
+                    <p className="font-body text-foreground">{t('T Nagar, Chennai', 'T Nagar, சென்னை')}</p>
                   </div>
                 </div>
 
@@ -86,7 +83,7 @@ export const VenueSection = () => {
                   </div>
                   <div>
                     <p className="font-body text-foreground">
-                      {t('Time: 6:00 PM to 9:00 PM', 'நேரம்: மாலை 6:00 மணி முதல் இரவு 9:00 மணி வரை')}
+                      {t('Time: 6:00 PM to 8:00 PM', 'நேரம்: மாலை 6:00 மணி முதல் 8:00 மணி வரை')}
                     </p>
                   </div>
                 </div>
