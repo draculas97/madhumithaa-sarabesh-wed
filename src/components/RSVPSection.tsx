@@ -61,19 +61,16 @@ export const RSVPSection = () => {
           className="text-center mb-12"
         >
           <span className="text-gold font-body text-sm tracking-[0.3em] uppercase">
-            {t('Confirm Your Presence', 'உங்கள் வருகையை உறுதிப்படுத்துங்கள்')}
+            {t('Confirm Your Presence', 'வருகையை உறுதி செய்க')}
           </span>
           <h2 className="font-display text-3xl lg:text-5xl text-foreground mt-3">
-            {t('RSVP', 'உறுதி செய்')}
+            {t('RSVP', 'வருகையை உறுதி செய்க')}
           </h2>
-          <p className="font-tamil text-gold mt-2 text-lg">
-            ஆனகில் வரருழ் ஆரம்பத்தகவம்
-          </p>
           <div className="section-divider max-w-[200px] mx-auto mt-6" />
           <p className="font-body text-muted-foreground mt-4">
             {t(
               'We kindly request your confirmation by Feb 15, 2026.',
-              'உங்கள் வருகையை பிப் 15, 2026க்குள் உறுதிப்படுத்தவும்.'
+              'தயவுசெய்து பிப்ரவரி 15, 2026-க்குள் உங்கள் வருகையை உறுதி செய்யுங்கள்.'
             )}
           </p>
         </motion.div>
@@ -89,7 +86,7 @@ export const RSVPSection = () => {
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div>
                   <label className="block font-body text-sm text-muted-foreground mb-2">
-                    {t('Full Name', 'முழு பெயர்')} *
+                    {t('Full Name', 'உங்கள் பெயர்')} *
                   </label>
                   <Input
                     type="text"
@@ -102,7 +99,20 @@ export const RSVPSection = () => {
 
                 <div>
                   <label className="block font-body text-sm text-muted-foreground mb-2">
-                    {t('Number of Guests (Including You)', 'வருபவர்களின் எண்ணிக்கை (உட்பட)')}
+                    {t('Phone Number', 'தொலைபேசி எண்')}
+                  </label>
+                  <Input
+                    type="tel"
+                    placeholder={t('Your Phone Number', 'உங்கள் தொலைபேசி எண்')}
+                    value={formData.phone}
+                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    className="bg-background border-border focus:border-gold focus:ring-gold"
+                  />
+                </div>
+
+                <div>
+                  <label className="block font-body text-sm text-muted-foreground mb-2">
+                    {t('Number of Guests', 'வருபவர்களின் எண்ணிக்கை')}
                   </label>
                   <Input
                     type="number"
@@ -116,11 +126,11 @@ export const RSVPSection = () => {
 
                 <div>
                   <label className="block font-body text-sm text-muted-foreground mb-2">
-                    {t('Contact Number / Message (Optional)', 'தொடர்பு எண் / வாழ்த்துச் செய்தி (விரும்பினால்)')}
+                    {t('Message (Optional)', 'அன்பான வாழ்த்துச் செய்தி (விரும்பினால்)')}
                   </label>
                   <Input
                     type="text"
-                    placeholder={t('Phone number or short message', 'தொடர்பு எண் அல்லது ஒரு சிறிய வாழ்த்துச் செய்தி')}
+                    placeholder={t('Your message', 'உங்கள் வாழ்த்துச் செய்தி')}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     className="bg-background border-border focus:border-gold focus:ring-gold"
@@ -175,7 +185,7 @@ export const RSVPSection = () => {
             transition={{ duration: 0.8, delay: 0.6 }}
             className="text-center mt-8 font-body text-sm text-muted-foreground"
           >
-            {t('Invited by', 'அழைப்பாளர்கள்')}{' '}
+            {t('With Best Wishes:', 'வாழ்த்துக்களுடன்:')}{' '}
             <span className="text-foreground font-medium">B Sriram & Subha Sriram</span>
           </motion.p>
 
@@ -186,8 +196,8 @@ export const RSVPSection = () => {
             className="text-center mt-4 font-tamil text-gold italic"
           >
             {t(
-              'We eagerly await your gracious presence to bless the couple.',
-              'மணமக்களை வாழ்த்த உங்கள் வருகையை ஆவலுடன் எதிர்பார்க்கிறோம்.'
+              'We eagerly await your gracious presence.',
+              'உங்கள் வருகையை ஆவலுடன் எதிர்பார்க்கிறோம்.'
             )}
           </motion.p>
         </motion.div>

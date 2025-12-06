@@ -19,12 +19,8 @@ export const Footer = () => {
           className="text-center"
         >
           <span className="text-gold font-body text-sm tracking-[0.3em] uppercase">
-            {t('With Best Compliments From', 'அன்பான வாழ்த்துக்களுடன்')}
+            {t('With Best Compliments From', 'வாழ்த்துக்களுடன்')}
           </span>
-          
-          <h3 className="font-tamil text-gold text-lg mt-4">
-            அம்படள் அவழ்மதளை:
-          </h3>
           
           <h2 className="font-display text-3xl lg:text-4xl text-cream mt-4">
             B Sriram & Subha Sriram
@@ -35,10 +31,6 @@ export const Footer = () => {
               'We eagerly await your gracious presence.',
               'உங்கள் வருகையை ஆவலுடன் எதிர்பார்க்கிறோம்.'
             )}
-          </p>
-
-          <p className="font-tamil text-cream/60 mt-2">
-            ஆம்கல் வருனைய அபட்டள தெச்சத்கசறரம்.
           </p>
 
           <div className="mt-8 flex justify-center">

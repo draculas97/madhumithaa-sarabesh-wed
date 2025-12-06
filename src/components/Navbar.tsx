@@ -8,8 +8,9 @@ const navItems = [
   { id: 'story', en: 'Our Story', ta: 'எங்கள் கதை' },
   { id: 'rituals', en: 'Rituals', ta: 'சடங்குகள்' },
   { id: 'gallery', en: 'Gallery', ta: 'புகைப்படங்கள்' },
+  { id: 'gifts', en: 'Gifts', ta: 'பரிசுகள்' },
   { id: 'venue', en: 'Venue', ta: 'இடம்' },
-  { id: 'rsvp', en: 'RSVP', ta: 'உறுதி செய்' },
+  { id: 'rsvp', en: 'RSVP', ta: 'வருகையை உறுதி செய்க' },
 ];
 
 export const Navbar = () => {
@@ -83,7 +84,7 @@ export const Navbar = () => {
             >
               <Globe className="w-4 h-4" />
               <span className="text-xs font-medium">
-                {language === 'en' ? 'தமிழ்' : 'EN'}
+                {language === 'en' ? 'தமிழ்/EN' : 'EN/தமிழ்'}
               </span>
             </Button>
 

@@ -63,8 +63,8 @@ export const HeroSection = () => {
           transition={{ duration: 0.8, delay: 0.8 }}
           className="text-cream/70 font-body text-sm lg:text-base mb-8 space-y-1"
         >
-          <p>{t('Sunday, Feb 22, 2026', 'ஞாயிறு, பிப் 22, 2026')}</p>
-          <p>GRT Convention Centre, Chennai, India</p>
+          <p>{t('Sunday, Feb 22, 2026', 'ஞாயிற்றுக்கிழமை, பிப்ரவரி 22, 2026')}</p>
+          <p>{t('GRT Convention Centre, Chennai, India', 'GRT Convention Centre, சென்னை, இந்தியா')}</p>
         </motion.div>
 
         <motion.div
@@ -73,7 +73,7 @@ export const HeroSection = () => {
           transition={{ duration: 0.8, delay: 1 }}
         >
           <Button variant="hero" size="xl" onClick={scrollToRSVP}>
-            {t('RSVP', 'உறுதி செய்')}
+            {t('RSVP', 'வருகையை உறுதி செய்க')}
           </Button>
         </motion.div>
 

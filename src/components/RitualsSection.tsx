@@ -8,9 +8,9 @@ const rituals = [
   {
     number: '01',
     nameEn: 'Welcome & Aarthi',
-    nameTa: 'வரவேற்பு & ஆரத்தி',
+    nameTa: 'வரவேற்பு மற்றும் ஆரத்தி',
     descEn: 'Families welcome the guests with warmth and traditional blessings.',
-    descTa: 'பாரம்பரியத்துடன் இனிய வரவேற்பும் ஆரத்தியும் வழங்கப்படும்.',
+    descTa: 'பாரம்பரிய ஆரத்தி மற்றும் இசை வரவேற்பு.',
     icon: Sparkles,
   },
   {
@@ -18,7 +18,7 @@ const rituals = [
     nameEn: 'Nichayathartham',
     nameTa: 'நிச்சயதார்த்தம்',
     descEn: 'The formal engagement announcement between both families.',
-    descTa: 'இரு குடும்பங்களும் மணநிச்சயத்தை அதிகாரப்பூர்வமாக அறிவிக்கும் நிகழ்வு.',
+    descTa: 'இரு குடும்பங்களின் முன்னிலையில் திருமண உறுதிமொழி மேற்கொள்ளுதல்.',
     icon: Users,
   },
   {
@@ -26,7 +26,7 @@ const rituals = [
     nameEn: 'Ring Exchange',
     nameTa: 'மோதிரம் பரிமாற்றம்',
     descEn: 'The couple exchange rings as a promise of love and togetherness.',
-    descTa: 'இருவரும் அன்பின் அடையாளமாக மோதிரங்களை பரிமாறிக் கொள்கிறார்கள்.',
+    descTa: 'பரஸ்பர அன்பின் அடையாளமாக மோதிரங்களை மாற்றிக்கொள்வது.',
     icon: Heart,
   },
 ];
@@ -99,7 +99,7 @@ export const RitualsSection = () => {
         >
           {t(
             'Followed by Blessings and Dinner',
-            'அதனைத் தொடர்ந்து ஆசீர்வாதமும் விருந்தும்'
+            'இதனைத் தொடர்ந்து விருந்து மற்றும் ஆசீர்வாதங்கள்.'
           )}
         </motion.p>
       </div>
