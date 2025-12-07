@@ -2,7 +2,6 @@ import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { Scroll, Heart, Users2 } from 'lucide-react';
 
 export const SignificanceSection = () => {
   const { t } = useLanguage();
@@ -31,19 +30,6 @@ export const SignificanceSection = () => {
           className="max-w-4xl mx-auto"
         >
           <div className="bg-card rounded-3xl p-8 lg:p-12 shadow-card border border-gold/20">
-            {/* Decorative Icons */}
-            <div className="flex justify-center gap-6 mb-8">
-              <div className="w-14 h-14 bg-gold/10 rounded-full flex items-center justify-center">
-                <Scroll className="w-7 h-7 text-gold" />
-              </div>
-              <div className="w-14 h-14 bg-gold/10 rounded-full flex items-center justify-center">
-                <Heart className="w-7 h-7 text-gold" />
-              </div>
-              <div className="w-14 h-14 bg-gold/10 rounded-full flex items-center justify-center">
-                <Users2 className="w-7 h-7 text-gold" />
-              </div>
-            </div>
-
             <p className="font-body text-foreground text-base lg:text-lg leading-relaxed text-center">
               {t(
                 'The Betrothal Ceremony (Nischayathartham or Nischayam) is a pivotal pre-wedding ritual in a Tamil Brahmin wedding. It represents the official commitment between the two families. During this event, both the bride\'s and groom\'s families gather to formally accept the relationship in the presence of elders and God. The bride\'s mother typically performs rituals for the groom, symbolizing the commencement of the new relationship. Similarly, the groom\'s family welcomes the bride by presenting her with a silk saree, jewelry, and other auspicious gifts (Seer), signifying her acceptance into their fold. This ritual is more than just a promise; it is a sacred act marking the merging of two lineages. It solidifies the spiritual and legal commitment, strengthening the path leading up to the main wedding ceremony.',
