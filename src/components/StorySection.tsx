@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
-import gallery1 from '@/assets/gallery-1.jpg';
+import { Heart } from 'lucide-react';
 
 export const StorySection = () => {
   const { t } = useLanguage();
@@ -10,7 +10,7 @@ export const StorySection = () => {
   const isInView = useInView(ref, { once: true, margin: '-100px' });
 
   return (
-    <section id="story" className="py-20 lg:py-32 bg-gradient-cream kolam-pattern">
+    <section id="story" className="py-20 lg:py-32 bg-gradient-cream">
       <div className="container mx-auto px-4" ref={ref}>
         <motion.div
           initial={{ opacity: 0, y: 40 }}
@@ -24,42 +24,33 @@ export const StorySection = () => {
           <div className="section-divider max-w-[200px] mx-auto mt-6" />
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center max-w-6xl mx-auto">
+        <div className="max-w-4xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
+            initial={{ opacity: 0, y: 40 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="space-y-6"
+            className="bg-card rounded-3xl p-8 lg:p-12 shadow-card relative overflow-hidden"
           >
-            <h3 className="font-display text-2xl lg:text-3xl text-maroon">
-              {t('The Beginning', 'ஆரம்பம்')}
-            </h3>
-            <p className="font-body text-muted-foreground leading-relaxed text-base lg:text-lg">
-              {t(
-                'It all began with a simple introduction arranged by our families. What started as formal conversations quickly blossomed into shared laughter, deep respect, and an undeniable connection. We soon realized our paths were meant to intertwine forever.',
-                'எங்கள் குடும்பங்களின் ஏற்பாட்டின் மூலம் ஒரு எளிமையான அறிமுகத்துடன் இது தொடங்கியது. சம்பிரதாயமான உரையாடல்களாகத் தொடங்கிய இவற்றுக்கு இடையில் விரைவிலேயே சிரிப்பும், மரியாதையும், நிரந்தரமாக இணைந்து வாழ ஒரு புரிதலும் உண்டாயிற்று.'
-              )}
-            </p>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="relative"
-          >
-            <div className="relative rounded-2xl overflow-hidden shadow-card">
-              <img
-                src={gallery1}
-                alt="Sarabesh & Madhumithaa"
-                className="w-full h-[400px] lg:h-[500px] object-cover"
-                style={{ filter: 'contrast(1.2) brightness(0.9)' }}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-charcoal/40 to-transparent" />
+            <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-gold opacity-10 blur-3xl" />
+            
+            <div className="relative z-10">
+              <div className="flex items-center justify-center mb-6">
+                <div className="w-12 h-12 bg-gold/10 rounded-full flex items-center justify-center">
+                  <Heart className="w-6 h-6 text-gold" />
+                </div>
+              </div>
+              
+              <h3 className="font-display text-xl lg:text-2xl text-maroon text-center mb-6">
+                {t('The Beginning', 'ஆரம்பம்')}
+              </h3>
+              
+              <p className="font-body text-muted-foreground text-base lg:text-lg leading-relaxed text-center">
+                {t(
+                  'It all began with a simple introduction arranged by our families. What started as formal conversations quickly blossomed into shared laughter, deep respect, and an undeniable connection. We soon realized our paths were meant to intertwine forever.',
+                  'இவர்களின் பயணம் பெற்றோர்களின் ஏற்பாட்டின் மூலம் ஒரு எளிமையான அறிமுகத்துடன் தொடங்கியது. சம்பிரதாயமான உரையாடல்களாகத் தொடங்கிய இவற்றுக்கு இடையில் சரபேஷ் மற்றும் மதுமிதா இடையே விரைவிலேயே மகிழ்ச்சி, மரியாதையும், நிரந்தரமாக இணைந்து வாழ ஒரு புரிதலும் உண்டாயிற்று. இவர்களது பாதைகள் நிரந்தரமாக இணைக்கப்பட வேண்டும் என்பதை அவர்கள் உணர்ந்தார்கள்.'
+                )}
+              </p>
             </div>
-            {/* Decorative elements */}
-            <div className="absolute -top-4 -right-4 w-24 h-24 border-2 border-gold/30 rounded-2xl -z-10" />
-            <div className="absolute -bottom-4 -left-4 w-24 h-24 border-2 border-gold/30 rounded-2xl -z-10" />
           </motion.div>
         </div>
       </div>

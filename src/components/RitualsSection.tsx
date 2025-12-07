@@ -15,18 +15,18 @@ const rituals = [
   },
   {
     number: '02',
-    nameEn: 'Nichayathartham',
+    nameEn: 'Betrothal',
     nameTa: 'நிச்சயதார்த்தம்',
-    descEn: 'The formal betrothal announcement between both families.',
-    descTa: 'இரு குடும்பங்களின் முன்னிலையில் திருமண உறுதிமொழி மேற்கொள்ளுதல்.',
+    descEn: 'The formal meeting of both families to exchange betrothal Gifts. The Lagna Pathrikai (Marriage Date scroll) is read aloud, officially confirming the wedding date and time.',
+    descTa: 'இரு வீட்டாரும் ஒன்றுகூடி, நிச்சய தாம்பூலம் பரிமாறிக்கொள்ளுதல். அப்போது சுப முகூர்த்தம் குறித்த லக்னப் பத்திரிகை வாசிக்கப்பட்டு, திருமண சம்மதம் உறுதியாக்கப்படுகிறது.',
     icon: Users,
   },
   {
     number: '03',
-    nameEn: 'Thali Chain & Ring Exchange',
-    nameTa: 'தாலி சங்கிலி & மோதிரம் பரிமாற்றம்',
-    descEn: 'She ties the sacred chain, he places the ring — symbols of eternal commitment.',
-    descTa: 'அவள் புனித சங்கிலி அணிவிக்கிறாள், அவன் மோதிரம் அணிவிக்கிறான் — நித்திய அர்ப்பணிப்பின் அடையாளங்கள்.',
+    nameEn: 'Exchange of Gifts',
+    nameTa: 'அடையாளப் பரிமாற்றம்',
+    descEn: 'In a formal commitment ceremony, families exchange gifts, a ring for the groom and a gold chain for the bride. This meaningful exchange publicly solidifies their agreement and serves as a lasting token of their shared future.',
+    descTa: 'திருமண உறுதிப்பாடு விழாவில், குடும்பத்தினர் மணமகனுக்கு மோதிரத்தையும், மணமகளுக்குத் தங்கச் சங்கிலியையும் பரிமாறிக் கொள்கின்றனர். இந்த அர்த்தமுள்ள பரிமாற்றம், அவர்களின் ஒப்பந்தத்தை உறுதிப்படுத்தி, எதிர்காலத்திற்கான நீடித்த அடையாளமாக அமைகிறது.',
     icon: Heart,
   },
 ];
@@ -60,7 +60,7 @@ export const RitualsSection = () => {
               transition={{ duration: 0.6, delay: index * 0.2 }}
               className="relative"
             >
-              <div className="bg-card rounded-2xl p-6 lg:p-8 shadow-card text-center group hover:shadow-gold transition-all duration-500">
+              <div className="bg-card rounded-2xl p-6 lg:p-8 shadow-card text-center group hover:shadow-gold transition-all duration-500 h-full">
                 {/* Number Badge */}
                 <div className="absolute -top-4 left-1/2 -translate-x-1/2 w-10 h-10 bg-gradient-gold rounded-full flex items-center justify-center shadow-gold">
                   <span className="font-display text-charcoal font-bold text-sm">

@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Button } from '@/components/ui/button';
 import { CountdownTimer } from './CountdownTimer';
+import { Calendar, Share2 } from 'lucide-react';
 import heroImage from '@/assets/hero-couple.jpg';
 
 export const HeroSection = () => {
@@ -12,6 +13,30 @@ export const HeroSection = () => {
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
     }
+  };
+
+  const handleAddToCalendar = () => {
+    const event = {
+      title: 'Sarabesh & Madhumithaa - Betrothal Ceremony',
+      description: 'Betrothal ceremony of Sarabesh Sriram & Madhumithaa at GRT Convention Centre, T Nagar, Chennai.',
+      location: 'GRT Convention Centre, T Nagar, Chennai, Tamil Nadu, India',
+      startDate: '2026-02-22T18:00:00',
+      endDate: '2026-02-22T20:00:00',
+    };
+
+    const formatDate = (date: string) => {
+      return new Date(date).toISOString().replace(/-|:|\.\d+/g, '').slice(0, 15) + 'Z';
+    };
+
+    const googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(event.title)}&dates=${formatDate(event.startDate)}/${formatDate(event.endDate)}&details=${encodeURIComponent(event.description)}&location=${encodeURIComponent(event.location)}&sf=true&output=xml`;
+
+    window.open(googleCalendarUrl, '_blank');
+  };
+
+  const handleWhatsAppShare = () => {
+    const message = `You're invited to the Betrothal Ceremony of Sarabesh & Madhumithaa! 💍\n\n📅 Sunday, Feb 22, 2026\n⏰ 6 PM to 8 PM\n📍 GRT Convention Centre, T Nagar, Chennai\n\nRSVP: ${window.location.href}`;
+    const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank');
   };
 
   return (
@@ -35,7 +60,7 @@ export const HeroSection = () => {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="mb-4"
         >
-          <span className="text-gold-light font-body text-base lg:text-lg tracking-widest uppercase">
+          <span className="text-gold-light font-body text-xl lg:text-2xl tracking-widest uppercase">
             {t('Betrothal of', 'நிச்சயதார்த்தம்')}
           </span>
         </motion.div>
@@ -55,8 +80,8 @@ export const HeroSection = () => {
           transition={{ duration: 0.8, delay: 0.6 }}
           className="text-cream/80 font-body text-sm lg:text-base mb-8 space-y-1"
         >
-          <p>{t('6 PM to 8 PM', 'மாலை 6 மணி முதல் 8 மணி வரை')}</p>
           <p>{t('Sunday, Feb 22, 2026', 'ஞாயிற்றுக்கிழமை, பிப்ரவரி 22, 2026')}</p>
+          <p>{t('6 PM to 8 PM', 'மாலை 6 மணி முதல் 8 மணி வரை')}</p>
           <p>{t('GRT Convention, T Nagar, Chennai', 'GRT Convention, T Nagar, சென்னை')}</p>
         </motion.div>
 
@@ -64,9 +89,28 @@ export const HeroSection = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.8 }}
+          className="flex flex-wrap items-center justify-center gap-4"
         >
           <Button variant="hero" size="xl" onClick={scrollToRSVP}>
             {t('RSVP', 'வருகையை உறுதி செய்க')}
+          </Button>
+          <Button 
+            variant="outline" 
+            size="lg" 
+            onClick={handleAddToCalendar}
+            className="bg-transparent border-cream/40 text-cream hover:bg-cream/10 hover:border-cream"
+          >
+            <Calendar className="w-4 h-4 mr-2" />
+            {t('Add to Calendar', 'நாட்காட்டியில் சேர்')}
+          </Button>
+          <Button 
+            variant="outline" 
+            size="lg" 
+            onClick={handleWhatsAppShare}
+            className="bg-transparent border-cream/40 text-cream hover:bg-cream/10 hover:border-cream"
+          >
+            <Share2 className="w-4 h-4 mr-2" />
+            {t('Share', 'பகிர்')}
           </Button>
         </motion.div>
 

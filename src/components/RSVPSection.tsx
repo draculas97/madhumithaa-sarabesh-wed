@@ -6,7 +6,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
-import { Check, Send, Heart, Users, MessageSquare } from 'lucide-react';
+import { Check, Send, Heart, Users, MessageSquare, Share2 } from 'lucide-react';
 
 export const RSVPSection = () => {
   const { t } = useLanguage();
@@ -49,6 +49,12 @@ export const RSVPSection = () => {
         'உங்கள் வருகை உறுதி செய்யப்பட்டது.'
       ),
     });
+  };
+
+  const handleWhatsAppShare = () => {
+    const message = `You're invited to the Betrothal Ceremony of Sarabesh & Madhumithaa! 💍\n\n📅 Sunday, Feb 22, 2026\n⏰ 6 PM to 8 PM\n📍 GRT Convention Centre, T Nagar, Chennai\n\nRSVP: ${window.location.href}`;
+    const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank');
   };
 
   return (
@@ -135,28 +141,40 @@ export const RSVPSection = () => {
                   />
                 </div>
 
-                <Button
-                  type="submit"
-                  variant="rsvp"
-                  className="w-full h-14 text-base rounded-xl mt-4"
-                  disabled={isSubmitting}
-                >
-                  {isSubmitting ? (
-                    <span className="flex items-center gap-2">
-                      <motion.div
-                        animate={{ rotate: 360 }}
-                        transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
-                        className="w-5 h-5 border-2 border-cream/30 border-t-cream rounded-full"
-                      />
-                      {t('Confirming...', 'உறுதி செய்யப்படுகிறது...')}
-                    </span>
-                  ) : (
-                    <span className="flex items-center gap-2">
-                      <Send className="w-5 h-5" />
-                      {t('Confirm Attendance', 'வருகையை உறுதி செய்')}
-                    </span>
-                  )}
-                </Button>
+                <div className="space-y-3 pt-2">
+                  <Button
+                    type="submit"
+                    variant="rsvp"
+                    className="w-full h-14 text-base rounded-xl"
+                    disabled={isSubmitting}
+                  >
+                    {isSubmitting ? (
+                      <span className="flex items-center gap-2">
+                        <motion.div
+                          animate={{ rotate: 360 }}
+                          transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
+                          className="w-5 h-5 border-2 border-cream/30 border-t-cream rounded-full"
+                        />
+                        {t('Confirming...', 'உறுதி செய்யப்படுகிறது...')}
+                      </span>
+                    ) : (
+                      <span className="flex items-center gap-2">
+                        <Send className="w-5 h-5" />
+                        {t('Confirm Attendance', 'வருகையை உறுதி செய்')}
+                      </span>
+                    )}
+                  </Button>
+
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="w-full h-12 text-base rounded-xl border-gold/30 hover:bg-gold/10"
+                    onClick={handleWhatsAppShare}
+                  >
+                    <Share2 className="w-5 h-5 mr-2" />
+                    {t('Share via WhatsApp', 'WhatsApp மூலம் பகிர்')}
+                  </Button>
+                </div>
               </form>
             ) : (
               <motion.div
@@ -176,18 +194,6 @@ export const RSVPSection = () => {
               </motion.div>
             )}
           </div>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={isInView ? { opacity: 1 } : {}}
-            transition={{ duration: 0.8, delay: 0.6 }}
-            className="text-center mt-10 font-tamil text-gold italic text-lg"
-          >
-            {t(
-              'We eagerly await your gracious presence.',
-              'உங்கள் வருகையை ஆவலுடன் எதிர்பார்க்கிறோம்.'
-            )}
-          </motion.p>
         </motion.div>
       </div>
     </section>
