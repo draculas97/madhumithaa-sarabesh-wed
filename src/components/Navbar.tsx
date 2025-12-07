@@ -6,7 +6,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 const navItems = [
   { id: 'story', en: 'A Shared Path', ta: 'சுபச் சங்கம்' },
   { id: 'rituals', en: 'Rituals', ta: 'சடங்குகள்' },
-  { id: 'gallery', en: 'Gallery', ta: 'புகைப்படங்கள்' },
+  { id: 'significance', en: 'Significance', ta: 'முக்கியத்துவம்' },
   { id: 'venue', en: 'Venue', ta: 'இடம்' },
   { id: 'rsvp', en: 'RSVP', ta: 'வருகையை உறுதி செய்க' },
 ];

@@ -4,7 +4,7 @@ import { useRef } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { MapPin, Clock, Car, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import templeBg from '@/assets/temple-bg.jpg';
+import venueImage from '@/assets/venue-grt.jpg';
 
 export const VenueSection = () => {
   const { t } = useLanguage();
@@ -35,8 +35,8 @@ export const VenueSection = () => {
             className="relative rounded-2xl overflow-hidden shadow-card"
           >
             <img
-              src={templeBg}
-              alt="Venue"
+              src={venueImage}
+              alt="GRT Convention Centre"
               className="w-full h-[300px] lg:h-[400px] object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-charcoal/60 to-transparent" />
