@@ -19,7 +19,7 @@ export const StorySection = () => {
           className="text-center mb-12 lg:mb-16"
         >
           <h2 className="font-display text-3xl lg:text-5xl text-foreground">
-            {t('A Shared Path', 'சுபச் சங்கம்')}
+            {t('Confluence Of Hearts', 'சுப சங்கமம்')}
           </h2>
           <div className="section-divider max-w-[200px] mx-auto mt-6" />
         </motion.div>

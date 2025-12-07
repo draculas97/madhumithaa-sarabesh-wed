@@ -6,7 +6,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
-import { Check, Send, Heart, Users, MessageSquare, Share2 } from 'lucide-react';
+import { Check, Send, Heart, Users, MessageSquare, Share2, Calendar } from 'lucide-react';
 
 export const RSVPSection = () => {
   const { t } = useLanguage();
@@ -55,6 +55,24 @@ export const RSVPSection = () => {
     const message = `You're invited to the Betrothal Ceremony of Sarabesh & Madhumithaa! 💍\n\n📅 Sunday, Feb 22, 2026\n⏰ 6 PM to 8 PM\n📍 GRT Convention Centre, T Nagar, Chennai\n\nRSVP: ${window.location.href}`;
     const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank');
+  };
+
+  const handleAddToCalendar = () => {
+    const event = {
+      title: 'Sarabesh & Madhumithaa - Betrothal Ceremony',
+      description: 'Betrothal ceremony of Sarabesh Sriram & Madhumithaa at GRT Convention Centre, T Nagar, Chennai.',
+      location: 'GRT Convention Centre, T Nagar, Chennai, Tamil Nadu, India',
+      startDate: '2026-02-22T18:00:00',
+      endDate: '2026-02-22T20:00:00',
+    };
+
+    const formatDate = (date: string) => {
+      return new Date(date).toISOString().replace(/-|:|\.\d+/g, '').slice(0, 15) + 'Z';
+    };
+
+    const googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(event.title)}&dates=${formatDate(event.startDate)}/${formatDate(event.endDate)}&details=${encodeURIComponent(event.description)}&location=${encodeURIComponent(event.location)}&sf=true&output=xml`;
+
+    window.open(googleCalendarUrl, '_blank');
   };
 
   return (
@@ -163,6 +181,16 @@ export const RSVPSection = () => {
                         {t('Confirm Attendance', 'வருகையை உறுதி செய்')}
                       </span>
                     )}
+                  </Button>
+
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="w-full h-12 text-base rounded-xl border-gold/30 hover:bg-gold/10"
+                    onClick={handleAddToCalendar}
+                  >
+                    <Calendar className="w-5 h-5 mr-2" />
+                    {t('Add to Calendar', 'நாட்காட்டியில் சேர்')}
                   </Button>
 
                   <Button
