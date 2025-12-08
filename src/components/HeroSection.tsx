@@ -46,7 +46,7 @@ export const HeroSection = () => {
 
       {/* Blessing Text - Top */}
       <div className="absolute top-20 lg:top-24 left-0 right-0 z-10 text-center">
-        <span className="text-gold/80 font-body text-xs lg:text-sm tracking-widest">
+        <span className="font-body text-xs tracking-widest text-secondary lg:text-xs">
           {t('Nallur Ashtabuja Mahakali Thunai', 'நல்லூர் அஷ்டபுஜ மகா காளி துணை')}
         </span>
       </div>
