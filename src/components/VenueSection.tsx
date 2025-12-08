@@ -5,21 +5,26 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { MapPin, Clock, Car, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import venueImage from '@/assets/venue-grt.jpg';
-
 export const VenueSection = () => {
-  const { t } = useLanguage();
+  const {
+    t
+  } = useLanguage();
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
-
-  return (
-    <section id="venue" className="py-20 lg:py-32 bg-secondary">
+  const isInView = useInView(ref, {
+    once: true,
+    margin: '-100px'
+  });
+  return <section id="venue" className="py-20 lg:py-32 bg-secondary">
       <div className="container mx-auto px-4" ref={ref}>
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-12 lg:mb-16"
-        >
+        <motion.div initial={{
+        opacity: 0,
+        y: 40
+      }} animate={isInView ? {
+        opacity: 1,
+        y: 0
+      } : {}} transition={{
+        duration: 0.8
+      }} className="text-center mb-12 lg:mb-16">
           <h2 className="font-display text-3xl lg:text-5xl text-foreground">
             {t('Venue Details', 'இட விவரம்')}
           </h2>
@@ -28,24 +33,20 @@ export const VenueSection = () => {
 
         <div className="grid lg:grid-cols-2 gap-10 max-w-6xl mx-auto">
           {/* Map / Image */}
-          <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative rounded-2xl overflow-hidden shadow-card"
-          >
-            <img
-              src={venueImage}
-              alt="GRT Convention Centre"
-              className="w-full h-[300px] lg:h-[400px] object-cover"
-            />
+          <motion.div initial={{
+          opacity: 0,
+          x: -40
+        }} animate={isInView ? {
+          opacity: 1,
+          x: 0
+        } : {}} transition={{
+          duration: 0.8,
+          delay: 0.2
+        }} className="relative rounded-2xl overflow-hidden shadow-card">
+            <img alt="GRT Convention Centre" className="w-full h-[300px] lg:h-[400px] object-cover" src="/lovable-uploads/7f92a957-c6b2-42a6-af3b-d4f7f92dd7ce.jpg" />
             <div className="absolute inset-0 bg-gradient-to-t from-charcoal/60 to-transparent" />
             <div className="absolute bottom-0 left-0 right-0 p-6">
-                <a
-                  href="https://maps.google.com/?q=GRT+Convention+Centre+T+Nagar"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <a href="https://maps.google.com/?q=GRT+Convention+Centre+T+Nagar" target="_blank" rel="noopener noreferrer">
                   <Button variant="gold" className="w-full">
                     <MapPin className="w-4 h-4" />
                     {t('Get Directions', 'வழியைப் பார்க்க')}
@@ -56,12 +57,16 @@ export const VenueSection = () => {
           </motion.div>
 
           {/* Details */}
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="space-y-6"
-          >
+          <motion.div initial={{
+          opacity: 0,
+          x: 40
+        }} animate={isInView ? {
+          opacity: 1,
+          x: 0
+        } : {}} transition={{
+          duration: 0.8,
+          delay: 0.4
+        }} className="space-y-6">
             <div className="bg-card rounded-2xl p-6 lg:p-8 shadow-card">
               <h3 className="font-display text-2xl lg:text-3xl text-maroon mb-4">
                 GRT Convention Centre
@@ -97,10 +102,7 @@ export const VenueSection = () => {
                       {t('Travel Guide', 'பயண வழிகாட்டி')}
                     </p>
                     <p className="font-body text-muted-foreground text-sm mt-1">
-                      {t(
-                        'Located in the heart of T Nagar, easily reachable via all cab services.',
-                        'டி.நகரின் மையப்பகுதியில் அமைந்துள்ளது, அனைத்து கேப் சேவைகள் மூலமும் எளிதில் சென்றடையலாம்.'
-                      )}
+                      {t('Located in the heart of T Nagar, easily reachable via all cab services.', 'டி.நகரின் மையப்பகுதியில் அமைந்துள்ளது, அனைத்து கேப் சேவைகள் மூலமும் எளிதில் சென்றடையலாம்.')}
                     </p>
                   </div>
                 </div>
@@ -109,6 +111,5 @@ export const VenueSection = () => {
           </motion.div>
         </div>
       </div>
-    </section>
-  );
+    </section>;
 };
