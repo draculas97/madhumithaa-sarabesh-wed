@@ -37,9 +37,12 @@ export const Footer = () => {
             <Sparkles className="w-6 h-6 text-gold animate-pulse" />
           </div>
 
-          <div className="mt-10 pt-8 border-t border-cream/10">
+          <div className="mt-10 pt-8 border-t border-cream/10 space-y-2">
             <p className="font-tamil text-cream/30 text-sm">
               {t('Betrothal', 'நிச்சயதார்த்தம்')} • 22 {t('February', 'பிப்ரவரி')} 2026
+            </p>
+            <p className="text-cream/20 text-xs tracking-wide">
+              Nallur Ashtabuja Mahakali Thunai / நல்லூர் அஷ்டபுஜ மகா காளி துணை
             </p>
           </div>
         </motion.div>
