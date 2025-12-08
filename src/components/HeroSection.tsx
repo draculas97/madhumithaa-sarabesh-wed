@@ -44,6 +44,13 @@ export const HeroSection = () => {
         <div className="absolute inset-0 bg-gradient-to-b from-charcoal/70 via-charcoal/50 to-charcoal/80" />
       </div>
 
+      {/* Blessing Text - Top */}
+      <div className="absolute top-20 lg:top-24 left-0 right-0 z-10 text-center">
+        <span className="text-gold/80 font-body text-xs lg:text-sm tracking-widest">
+          {t('Nallur Ashtabuja Mahakali Thunai', 'நல்லூர் அஷ்டபுஜ மகா காளி துணை')}
+        </span>
+      </div>
+
       {/* Content */}
       <div className="relative z-10 container mx-auto px-4 text-center">
         <motion.div initial={{
@@ -55,10 +62,7 @@ export const HeroSection = () => {
       }} transition={{
         duration: 0.8,
         delay: 0.2
-      }} className="mb-4 space-y-2">
-          <span className="block text-gold/80 font-body text-xs lg:text-sm tracking-widest">
-            {t('Nallur Ashtabuja Mahakali Thunai', 'நல்லூர் அஷ்டபுஜ மகா காளி துணை')}
-          </span>
+      }} className="mb-4">
           <span className="text-gold-light font-body text-xl lg:text-2xl tracking-widest uppercase">
             {t('Betrothal of', 'நிச்சயதார்த்தம்')}
           </span>
