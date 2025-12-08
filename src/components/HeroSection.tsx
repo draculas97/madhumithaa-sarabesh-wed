@@ -57,7 +57,7 @@ export const HeroSection = () => {
         delay: 0.2
       }} className="mb-4 space-y-2">
           <span className="block text-gold/80 font-body text-xs lg:text-sm tracking-widest">
-            Nallur Ashtabuja Mahakali Thunai / நல்லூர் அஷ்டபுஜ மகா காளி துணை
+            {t('Nallur Ashtabuja Mahakali Thunai', 'நல்லூர் அஷ்டபுஜ மகா காளி துணை')}
           </span>
           <span className="text-gold-light font-body text-xl lg:text-2xl tracking-widest uppercase">
             {t('Betrothal of', 'நிச்சயதார்த்தம்')}

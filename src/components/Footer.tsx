@@ -42,7 +42,7 @@ export const Footer = () => {
               {t('Betrothal', 'நிச்சயதார்த்தம்')} • 22 {t('February', 'பிப்ரவரி')} 2026
             </p>
             <p className="text-cream/20 text-xs tracking-wide">
-              Nallur Ashtabuja Mahakali Thunai / நல்லூர் அஷ்டபுஜ மகா காளி துணை
+              {t('Nallur Ashtabuja Mahakali Thunai', 'நல்லூர் அஷ்டபுஜ மகா காளி துணை')}
             </p>
           </div>
         </motion.div>
